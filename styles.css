@@ -1,0 +1,42 @@
+
+:root{
+  --bg:#f6f6f6;
+  --card:#ffffff;
+  --text:#121212;
+  --muted:#666;
+  --border:#ddd;
+  --brand:#ff7a00;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;color:var(--text);background:var(--bg)}
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--border)}
+.topbar h1{margin:0;font-size:18px}
+.actions button{margin-left:8px;border:1px solid var(--border);background:#fff;border-radius:10px;padding:8px 10px;font-size:16px;cursor:pointer}
+.actions button:hover{background:#f0f0f0}
+.container{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:980px){.container{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2{margin:0 0 8px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:flex;flex-direction:column;font-size:13px;gap:6px}
+input[type="text"], select, textarea{border:1px solid var(--border);border-radius:12px;padding:10px;font-size:14px;background:#fff}
+.checkbox{display:flex;align-items:center;gap:8px;margin-top:8px}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-size:13px;background:#fff;cursor:pointer}
+.chip.active{background:var(--text);border-color:var(--text);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rowgap{display:flex;gap:8px}
+.block{background:#fafafa;border:1px solid var(--border);border-radius:12px;padding:12px;min-height:120px}
+.mono{font-family:ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', monospace;white-space:pre-wrap}
+button{border:1px solid var(--border);border-radius:12px;padding:8px 12px;background:#fff;cursor:pointer}
+button:hover{background:#f1f1f1}
+.hint{color:var(--muted);font-size:12px;margin-top:6px}
+.footer{max-width:1100px;margin:20px auto 60px auto;color:var(--muted);font-size:12px;padding:0 16px}
+.preset{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.preset:hover{background:#fafafa}
+.preset .name{font-weight:600;font-size:13px}
+.preset .genre{font-size:12px;color:var(--muted)}
+.tag{border:1px solid var(--border);border-radius:999px;padding:8px 12px;font-size:13px;background:#fff;cursor:pointer}
+.tag:hover{background:#f1f1f1}

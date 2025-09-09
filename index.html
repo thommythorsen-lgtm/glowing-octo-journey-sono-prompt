@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suno Prompt & Lyrics Generator</title>
+  <meta name="theme-color" content="#ff7a00">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Suno Prompt & Lyrics Generator</h1>
+    <div class="actions">
+      <button id="resetBtn" title="Nullstill">🔄</button>
+      <button id="copyBothBtn" title="Kopier begge">🎵</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Hurtigvalg (presets)</h2>
+      <div id="presets" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Grunninnstillinger</h2>
+      <div class="grid2">
+        <label>Sjanger
+          <input id="genre" type="text">
+        </label>
+        <label>Tempo
+          <input id="tempo" type="text">
+        </label>
+        <label>Språk
+          <select id="language"></select>
+        </label>
+        <label>Lengde
+          <input id="length" type="text">
+        </label>
+        <label>Vokal
+          <input id="vocals" type="text">
+        </label>
+        <label>Instrumenter
+          <input id="instruments" type="text" placeholder="F.eks. warm bass, skank guitar">
+        </label>
+        <label>Stemning
+          <input id="mood" type="text">
+        </label>
+        <label class="checkbox">
+          <input id="pronunciationHint" type="checkbox" checked>
+          Legg til notis om korrekt norsk uttale når språk = norsk
+        </label>
+      </div>
+
+      <div class="chips">
+        <span>Substiler:</span>
+        <div id="substyles" class="chiprow"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Struktur & tekst</h2>
+      <div id="tags" class="chiprow"></div>
+      <textarea id="lyrics" class="mono" rows="12"></textarea>
+      <p class="hint">Tips: Hold teksten innenfor 4–6 minutter. Unngå spesialtegn som # og * i prompten.</p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Notater (valgfritt)</h2>
+      </div>
+      <input id="notes" type="text" placeholder="Spesielle ønsker (ingen artistnavn, ingen # eller *)">
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Lyrics (klar til kopiering)</h2>
+        <button id="copyLyricsBtn">Kopier lyrics</button>
+      </div>
+      <pre id="lyricsOut" class="mono block"></pre>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Prompt (klar til kopiering)</h2>
+        <div class="rowgap">
+          <button id="copyPromptBtn">Kopier prompt</button>
+          <button id="copyBothBtn2">Kopier begge</button>
+        </div>
+      </div>
+      <pre id="promptOut" class="mono block"></pre>
+      <p class="hint">Regler: Ingen artistnavn. Ingen # eller *. Struktur-tags som &lt;Verse 1&gt;, &lt;Chorus&gt; osv.</p>
+    </section>
+  </main>
+
+  <footer class="footer">Laget for Thommy Thorsen · PWA · Ingen artistnavn · Ingen # eller *</footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
